@@ -2,11 +2,11 @@ import FeatureTile from './FeatureTile';
 
 const features = [
   { title: 'Music Controls', view: 'music', mac: true },
-  { title: 'Smart Notifications', view: 'message' },
-  { title: 'Timers & Stopwatch', view: 'timer' },
-  { title: 'Call Alerts', view: 'call', mac: true },
+  { title: 'Volume & Brightness', view: 'volume' },
+  { title: 'Camera Mirror', view: 'mirror' },
+  { title: 'Calendar', view: 'calendar', mac: true },
   { title: 'Drag & Drop', view: 'files', mac: true },
-  { title: 'Battery & System', view: 'battery' },
+  { title: 'Keyboard Shortcuts', view: 'keys' },
 ];
 
 export default function Features() {

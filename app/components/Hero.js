@@ -10,7 +10,7 @@ const activities = [
   { label: 'Music', view: 'music' },
   { label: 'Calendar', view: 'calendar' },
   { label: 'Files', view: 'files' },
-  { label: 'Battery', view: 'battery' },
+  { label: 'Mirror', view: 'mirror' },
   { label: 'Volume', view: 'volume' },
 ];
 

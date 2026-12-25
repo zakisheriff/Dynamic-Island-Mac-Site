@@ -1,8 +1,7 @@
 'use client';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  BatteryCharging, Clipboard, FileText, Laptop, MessageCircle, Monitor, Pause, Phone,
-  PhoneOff, Share2, SkipBack, SkipForward, Sun, Timer, Volume2,
+  Clipboard, FileText, Laptop, Monitor, Pause, Share2, SkipBack, SkipForward, Volume2,
 } from 'lucide-react';
 
 /* Everything here is sized in em, so an island scales with its container. */
@@ -63,22 +62,9 @@ const views = {
       </div>
     ),
   },
-  battery: {
-    w: 21, h: 2.6,
-    body: (
-      <div className="is-hud">
-        <span>Charging</span>
-        <span className="green">82% <BatteryCharging /></span>
-      </div>
-    ),
-  },
   volume: {
     w: 19, h: 4.8,
     body: <div className="is-level"><Volume2 fill="currentColor" /><Meter value={64} /></div>,
-  },
-  brightness: {
-    w: 19, h: 4.8,
-    body: <div className="is-level"><Sun fill="currentColor" /><Meter value={78} /></div>,
   },
   displays: {
     w: 19, h: 6.2,
@@ -104,37 +90,6 @@ const views = {
         {['#ff375f', '#ff9f0a', '#30d158', '#0a84ff', '#bf5af2'].map((c) => (
           <i className="is-swatch" key={c} style={{ background: c }} />
         ))}
-      </div>
-    ),
-  },
-  message: {
-    w: 24, h: 6.2,
-    body: (
-      <div className="is-msg">
-        <span className="is-app"><MessageCircle fill="currentColor" strokeWidth={0} /></span>
-        <div><b>Maya</b><p>Just landed. See you at 7?</p></div>
-        <small>now</small>
-      </div>
-    ),
-  },
-  timer: {
-    w: 22, h: 6.2,
-    body: (
-      <div className="is-timer">
-        <span className="is-round amber"><Timer /></span>
-        <small>Timer</small>
-        <strong>12:48</strong>
-      </div>
-    ),
-  },
-  call: {
-    w: 24, h: 6.2,
-    body: (
-      <div className="is-msg">
-        <span className="is-face">A</span>
-        <div><small>FaceTime Audio</small><b>Alex</b></div>
-        <span className="is-round red"><PhoneOff fill="currentColor" strokeWidth={0} /></span>
-        <span className="is-round green"><Phone fill="currentColor" strokeWidth={0} /></span>
       </div>
     ),
   },
