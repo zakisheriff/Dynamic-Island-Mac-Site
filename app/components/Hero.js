@@ -1,49 +1,56 @@
 'use client';
-import { motion } from 'framer-motion';
-import { Download } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { MotionConfig, useInView, useReducedMotion } from 'framer-motion';
+import { GlassSegmented } from '@zakisheriff/liquid-glass';
+import MacBook from './MacBook';
+import DownloadButton from './DownloadButton';
+import { ATOM } from './links';
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 20, filter: 'blur(10px)' },
-  animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
-  transition: { 
-    duration: 1.4, 
-    delay, 
-    ease: [0.16, 1, 0.3, 1],
-    opacity: { duration: 1.2, delay },
-    filter: { duration: 1.4, delay }
-  },
-});
+const activities = [
+  { label: 'Music', view: 'music' },
+  { label: 'Calendar', view: 'calendar' },
+  { label: 'Files', view: 'files' },
+  { label: 'Battery', view: 'battery' },
+  { label: 'Volume', view: 'volume' },
+];
 
 export default function Hero() {
+  const [active, setActive] = useState(0);
+  const [touched, setTouched] = useState(false);
+  const stage = useRef(null);
+  const visible = useInView(stage, { amount: 0.3 });
+  const still = useReducedMotion();
+
+  // Plays through the activities until someone picks one.
+  useEffect(() => {
+    if (touched || still || !visible) return undefined;
+    const id = setInterval(() => setActive((i) => (i + 1) % activities.length), 3600);
+    return () => clearInterval(id);
+  }, [touched, still, visible]);
+
   return (
-    <section className="hero">
-      <div className="hero-ambient">
-        <div className="hero-ambient-orb orb-1" />
-        <div className="hero-ambient-orb orb-2" />
-        <div className="hero-ambient-orb orb-3" />
-      </div>
+    <MotionConfig reducedMotion="user">
+      <section className="tile hero" id="top">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="hero-logo" src="/logo.png" alt="" width={256} height={256} />
+        <h1>Dynamic Island Mac <span>by <a href={ATOM} target="_blank" rel="noopener noreferrer">The Atom</a></span></h1>
+        <div className="actions">
+          <DownloadButton id="hero-download-btn" />
+        </div>
 
-      <div className="hero-content">
-        <motion.h1 {...fadeUp(0.35)}>
-          Dynamic Island
-          <span className="line-2">for your Mac</span>
-        </motion.h1>
-
-        <motion.p className="hero-desc" {...fadeUp(0.5)}>
-          Transform your MacBook&apos;s notch into a powerful, living interface.
-          Music, notifications, timers — all beautifully integrated.
-        </motion.p>
-
-        <motion.div className="hero-actions" {...fadeUp(0.65)}>
-          <a href="/Dynamic%20Island%20Mac%20by%20The%20Atom.dmg" download="Dynamic Island Mac by The Atom.dmg" className="btn-primary" id="hero-download-btn">
-            <Download size={18} strokeWidth={2} />
-            <span>Download Free</span>
-          </a>
-          <a href="#features" className="btn-secondary">
-            <span>Learn More</span>
-          </a>
-        </motion.div>
-      </div>
-    </section>
+        <div className="stage" ref={stage}>
+          <MacBook view={activities[active].view} menuBar>
+            <div className="stage-picker">
+              <GlassSegmented
+                options={activities.map((a) => a.label)}
+                value={active}
+                onChange={(i) => { setTouched(true); setActive(i); }}
+                aria-label="Preview an activity"
+              />
+            </div>
+          </MacBook>
+        </div>
+      </section>
+    </MotionConfig>
   );
 }

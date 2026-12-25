@@ -39,9 +39,9 @@
 
 Dynamic Island Mac's mission is to be:
 
-- **A completely free productivity tool** — no subscriptions, no data tracking, 100% open
-- **A seamless system integration** — feels like it was built by Apple for macOS
-- **A beautiful, modern interface** — leveraging advanced animations and glassmorphism
+- **A completely free productivity tool**: no subscriptions, no data tracking, 100% open
+- **A seamless system integration**: feels like it was built by Apple for macOS
+- **A beautiful, modern interface**: leveraging advanced animations and glassmorphism
 
 ---
 
@@ -55,7 +55,7 @@ Dynamic Island Mac democratizes the premium iOS experience by bringing **fluid m
 ## 🎨 Apple-Inspired "Liquid Glass" Design
 
 - **Minimalist Aesthetics**  
-  Pure CSS and Framer Motion implementation following Apple's design principles — focused and elegant.
+  Pure CSS and Framer Motion implementation following Apple's design principles, focused and elegant.
 
 - **Liquid Glass Effects**  
   Advanced `backdrop-filter` and translucent layers create a native, high-end feel.
@@ -93,18 +93,19 @@ Dynamic Island Mac democratizes the premium iOS experience by bringing **fluid m
 dynamic-island/
 ├── app/                          # Next.js App Router
 │   ├── components/               # Core UI Components
-│   │   ├── Nav.js                # Apple-style navigation
+│   │   ├── MacBook.js            # Laptop illustration
+│   │   ├── Island.js             # The island and its activities
 │   │   ├── Hero.js               # Interactive hero section
 │   │   ├── Features.js           # Bento-grid feature list
-│   │   ├── Showcase.js           # Interactive player demo
 │   │   └── Download.js           # Pricing & DMG delivery
+│   ├── blog/                     # Blog pages, with every post in posts.js
 │   ├── globals.css               # Design system & tokens
 │   ├── layout.js                 # SEO & metadata
 │   └── page.js                   # Landing page assembly
 │
 ├── public/                       # Static Assets
 │   ├── Dynamic Island Mac by The Atom.dmg # Direct app download
-│   ├── Logo-Dynamic.png          # High-res branding
+│   ├── logo.png                  # Page logo (made by npm run icons)
 │   └── [images].png              # Optimized UI assets
 │
 └── package.json                  # Dependencies (React 19, Next.js, Three.js)
@@ -114,12 +115,12 @@ dynamic-island/
 
 ## 🛠 Tech Stack
 
-- **Next.js 15 (App Router)** — Modern React framework
-- **React 19** — The latest in component architecture
-- **Framer Motion** — High-performance physics-based animations
-- **Lenis** — Premium inertial smooth scrolling
-- **Three.js / React Three Fiber** — 3D background elements & effects
-- **Lucide React** — Consistent, lightweight iconography
+- **Next.js 15 (App Router)**: Modern React framework
+- **React 19**: The latest in component architecture
+- **Framer Motion**: High-performance physics-based animations
+- **[Liquid Glass](https://liquidglass.theatom.lk)**: Glass buttons, controls and cards
+- **Three.js / React Three Fiber**: 3D background elements & effects
+- **Lucide React**: Consistent, lightweight iconography
 
 ---
 
@@ -155,7 +156,7 @@ Visit **http://localhost:3000** 🎉
 
 ## 📜 License
 
-MIT License — 100% Free and Open Source
+MIT License, 100% Free and Open Source
 
 ---
 
