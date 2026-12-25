@@ -178,14 +178,15 @@ main { overflow-x: clip; padding: var(--gap); display: grid; gap: var(--gap); gr
 .is-shelf .pic i { width: 2.7em; height: 2.2em; border-radius: 0.35em; background: url('/wallpaper.webp') 50% 50% / cover; }
 
 .is-level { height: 100%; padding: 1.3em 1.7em 0; display: flex; align-items: center; gap: 1em; }
+/* In the notch the level sits below the camera; on its own it is centered. */
+.island[data-floating] .is-level { padding-block: 0; }
 .is-level .meter { height: 0.45em; }
 
 
 .is-icons { height: 100%; display: flex; align-items: center; justify-content: center; gap: 0.9em; }
 .island .is-icons svg { width: 3em; height: 3em; stroke-width: 1.5; }
 .is-icons kbd { width: 2.2em; height: 2.2em; display: grid; place-items: center; border-radius: 0.5em; background: rgb(255 255 255 / 0.16); font: 500 1.4em/1 var(--font); }
-.is-mirror { width: 8.4em; height: 8.4em; border-radius: 50%; padding: 1.5em; background: rgb(255 255 255 / 0.12); }
-.is-mirror img { width: 100%; }
+.is-mirror img { width: 6.6em; height: 6.6em; }
 .is-swatch { width: 2.2em; height: 2.2em; border-radius: 50%; }
 
 /* Features */
