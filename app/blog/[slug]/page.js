@@ -4,6 +4,8 @@ import DownloadButton from '../../components/DownloadButton';
 import FeatureTile, { Art } from '../../components/FeatureTile';
 import Footer from '../../components/Footer';
 import { ATOM } from '../../components/links';
+import JsonLd from '../../components/JsonLd';
+import { breadcrumbs, NAME, organization, pageMeta, PUBLISHED, SITE } from '../../site';
 import { findPost, posts } from '../posts';
 
 export const dynamicParams = false;
@@ -13,14 +15,15 @@ export async function generateMetadata({ params }) {
   const post = findPost((await params).slug);
   if (!post) return {};
   const { slug, title, description } = post;
-  const url = `/blog/${slug}`;
-  return {
+  return pageMeta({
     title: `${title} - Dynamic Island Mac`,
+    share: title,
     description,
-    alternates: { canonical: url },
-    openGraph: { title, description, url, images: ['/og-image-v2.png'], type: 'article' },
-    twitter: { card: 'summary_large_image', title, description, images: ['/og-image-v2.png'] },
-  };
+    path: `/blog/${slug}`,
+    type: 'article',
+    publishedTime: PUBLISHED,
+    authors: [ATOM],
+  });
 }
 
 const rich = (text) =>
@@ -37,21 +40,30 @@ export default async function Post({ params }) {
   if (!post) notFound();
   const at = posts.indexOf(post);
   const next = [1, 2].map((step) => posts[(at + step) % posts.length]);
-  const author = { '@type': 'Organization', name: 'The Atom', url: ATOM };
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.description,
-    url: `https://dynamicislandmac.theatom.lk/blog/${post.slug}`,
-    image: 'https://dynamicislandmac.theatom.lk/og-image-v2.png',
-    author,
-    publisher: author,
-  };
+  const path = `/blog/${post.slug}`;
+  const org = { '@id': organization['@id'] };
+  const graph = [
+    organization,
+    breadcrumbs(['Blog', '/blog'], [post.title, path]),
+    {
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.description,
+      url: `${SITE}${path}`,
+      mainEntityOfPage: `${SITE}${path}`,
+      image: `${SITE}${path}/opengraph-image`,
+      datePublished: PUBLISHED,
+      dateModified: PUBLISHED,
+      inLanguage: 'en',
+      author: org,
+      publisher: org,
+      about: { '@type': 'SoftwareApplication', '@id': `${SITE}/#app`, name: NAME },
+    },
+  ];
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <JsonLd graph={graph} />
       <main>
         <article>
           <header className="blog-head">

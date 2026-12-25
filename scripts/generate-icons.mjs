@@ -1,5 +1,5 @@
 // Renders every icon from the two pieces of artwork in assets/brand:
-//   favicon.webp  on a solid backdrop: browser tab, home screen, link previews
+//   favicon.webp  on a solid backdrop: browser tab and home screen
 //   logo.png      see-through: the logo shown on the page
 // Run `npm run icons` after replacing either one; the output is committed.
 //
@@ -113,11 +113,5 @@ await save('public/icon-192-v2.png', await square(192, 0.8));
 await save('public/icon-512-v2.png', await square(512, 0.8));
 // Launchers crop maskable icons to a circle, so the mark stays in the safe zone.
 await save('public/icon-maskable-512-v2.png', await square(512, 0.64));
-
-const card = await sharp({ create: { width: 1200, height: 630, channels: 4, background: backdrop } })
-  .composite([{ input: await square(630, 0.64), gravity: 'centre' }])
-  .png({ compressionLevel: 9 })
-  .toBuffer();
-await save('public/og-image-v2.png', card);
 
 await save('public/logo.png', await logo(256));

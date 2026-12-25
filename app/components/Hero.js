@@ -32,7 +32,7 @@ export default function Hero() {
     <MotionConfig reducedMotion="user">
       <section className="tile hero" id="top">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="hero-logo" src="/logo.png" alt="" width={256} height={256} />
+        <img className="hero-logo" src="/logo.png" alt="Dynamic Island Mac logo" width={256} height={256} />
         <h1>Dynamic Island Mac <span>by <a href={ATOM} target="_blank" rel="noopener noreferrer">The Atom</a></span></h1>
         <div className="actions">
           <DownloadButton id="hero-download-btn" />

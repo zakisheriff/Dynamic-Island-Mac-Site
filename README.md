@@ -8,7 +8,7 @@
 
 <div align="center">
 
-![Next.js](https://img.shields.io/badge/Next.js-15.0-000000?style=for-the-badge&logo=next.js&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=next.js&logoColor=white)
 ![React](https://img.shields.io/badge/React-19.0-61dafb?style=for-the-badge&logo=react&logoColor=white)
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-12.0-ff0055?style=for-the-badge&logo=framer&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
@@ -39,7 +39,7 @@
 
 Dynamic Island Mac's mission is to be:
 
-- **A completely free productivity tool**: no subscriptions, no data tracking, 100% open
+- **A completely free productivity tool**: no trial, no subscription and no paid tier
 - **A seamless system integration**: feels like it was built by Apple for macOS
 - **A beautiful, modern interface**: leveraging advanced animations and glassmorphism
 
@@ -48,7 +48,7 @@ Dynamic Island Mac's mission is to be:
 ## ✨ Why Dynamic Island Mac?
 
 The MacBook notch has been "dead space" for years.  
-Dynamic Island Mac democratizes the premium iOS experience by bringing **fluid music controls, smart notifications, and system alerts to every Mac user for free**.
+Dynamic Island Mac democratizes the premium iOS experience by bringing **music controls, a file shelf, your calendar and system levels to every Mac user for free**.
 
 ---
 
@@ -70,20 +70,15 @@ Dynamic Island Mac democratizes the premium iOS experience by bringing **fluid m
 
 ## 🚀 Key Features
 
-- **Music & Media Control**  
-  Interactive "Now Playing" expanded view with album art and playback controls.
+- **Music**: Apple Music, Spotify and YouTube Music, with album art and optional lyrics
+- **File shelf**: drag and drop, AirDrop and quick image actions
+- **Calendar**: today's events in the notch
+- **Volume and brightness**: levels in the notch instead of the macOS display
+- **Mirror**: check your camera before a call
+- **Gestures and shortcuts**: swipe, hover or press Command Shift I
+- **No notch needed**: works on other Macs and external displays
 
-- **Smart Notifications**  
-  System-level notifications transformed into elegant, non-intrusive island expansions.
-
-- **Timers & Clock**  
-  Live countdowns and alerts integrated directly into the notch.
-
-- **Face ID Transitions**  
-  Premium onboarding flow featuring Face ID-inspired success animations.
-
-- **High Frame-Rate Performance**  
-  Optimized with Framer Motion for buttery-smooth 120Hz interaction on ProMotion displays.
+Requires macOS 14 or later on a Mac with Apple silicon.
 
 ---
 
@@ -99,6 +94,8 @@ dynamic-island/
 │   │   ├── Features.js           # Bento-grid feature list
 │   │   └── Download.js           # Pricing & DMG delivery
 │   ├── blog/                     # Blog pages, with every post in posts.js
+│   ├── faq/                      # Questions and answers
+│   ├── site.js                   # Site address, facts and structured data
 │   ├── globals.css               # Design system & tokens
 │   ├── layout.js                 # SEO & metadata
 │   └── page.js                   # Landing page assembly
@@ -108,18 +105,17 @@ dynamic-island/
 │   ├── logo.png                  # Page logo (made by npm run icons)
 │   └── [images].png              # Optimized UI assets
 │
-└── package.json                  # Dependencies (React 19, Next.js, Three.js)
+└── package.json                  # Dependencies (React 19, Next.js)
 ```
 
 ---
 
 ## 🛠 Tech Stack
 
-- **Next.js 15 (App Router)**: Modern React framework
+- **Next.js 16 (App Router)**: Modern React framework
 - **React 19**: The latest in component architecture
 - **Framer Motion**: High-performance physics-based animations
 - **[Liquid Glass](https://liquidglass.theatom.lk)**: Glass buttons, controls and cards
-- **Three.js / React Three Fiber**: 3D background elements & effects
 - **Lucide React**: Consistent, lightweight iconography
 
 ---

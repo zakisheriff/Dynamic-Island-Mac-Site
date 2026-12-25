@@ -1,22 +1,32 @@
 import Link from 'next/link';
 import FeatureTile from '../components/FeatureTile';
 import Footer from '../components/Footer';
+import JsonLd from '../components/JsonLd';
+import { breadcrumbs, organization, pageMeta, SITE } from '../site';
 import { posts } from './posts';
 
-const title = 'Blog - Dynamic Island Mac by The Atom';
-const description = 'Guides and tips for Dynamic Island Mac, the free app that brings the MacBook notch to life.';
+export const metadata = pageMeta({
+  title: 'Blog - Dynamic Island Mac by The Atom',
+  description: 'Guides and tips for Dynamic Island Mac, the free app that brings the MacBook notch to life.',
+  path: '/blog',
+});
 
-export const metadata = {
-  title,
-  description,
-  alternates: { canonical: '/blog' },
-  openGraph: { title, description, url: '/blog', images: ['/og-image-v2.png'], type: 'website' },
-  twitter: { card: 'summary_large_image', title, description, images: ['/og-image-v2.png'] },
-};
+const graph = [
+  organization,
+  breadcrumbs(['Blog', '/blog']),
+  {
+    '@type': 'Blog',
+    '@id': `${SITE}/blog`,
+    name: 'Dynamic Island Mac Blog',
+    publisher: { '@id': organization['@id'] },
+    blogPost: posts.map(({ slug, title }) => ({ '@type': 'BlogPosting', headline: title, url: `${SITE}/blog/${slug}` })),
+  },
+];
 
 export default function Blog() {
   return (
     <>
+      <JsonLd graph={graph} />
       <main>
         <header className="blog-head">
           <Link href="/" aria-label="Dynamic Island Mac home">

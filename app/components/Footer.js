@@ -13,6 +13,7 @@ export default function Footer() {
             <a {...DMG}>Download</a>
             <Link href="/#features">Features</Link>
             <Link href="/blog">Blog</Link>
+            <Link href="/faq">FAQ</Link>
           </div>
           <div>
             <h3>The Atom</h3>

@@ -1,8 +1,10 @@
+import { SUMMARY } from './site';
+
 export default function manifest() {
   return {
     name: 'Dynamic Island Mac',
     short_name: 'Dynamic Island',
-    description: 'Bring the Dynamic Island experience to your Mac for free. 100% Free App by The Atom.',
+    description: SUMMARY,
     start_url: '/',
     display: 'browser',
     background_color: '#ffffff',
