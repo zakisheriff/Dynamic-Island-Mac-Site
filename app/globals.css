@@ -241,8 +241,9 @@ main { overflow-x: clip; padding: var(--gap); display: grid; gap: var(--gap); gr
   .stage-picker { position: static; margin-top: 36px; }
   .stage-picker > * { width: 100%; }
   /* Five labels share the width evenly, down to the narrowest phones. */
-  .stage-picker .lg-track { --lg-item-w: 0px; font-size: clamp(11.5px, 3.5vw, 15px); }
-  .stage-picker .lg-track .lg-track__item { padding: 0; }
+  .stage-picker .lg-bar { --lg-item-w: 0px; font-size: clamp(11.5px, 3.5vw, 15px); }
+  .stage-picker .lg-bar .lg-bar__list { column-gap: 0; }
+  .stage-picker .lg-bar .lg-bar__item { padding: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
